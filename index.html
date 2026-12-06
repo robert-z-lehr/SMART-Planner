@@ -223,6 +223,20 @@ input[type=date]:not(.date-selected)::-webkit-calendar-picker-indicator{visibili
 .month-year-controls button{border:1px solid #aaa;border-radius:4px;background:white;color:#333;width:26px;height:28px;font:inherit;cursor:pointer}
 @media print{.month-year-controls{display:none!important}#month .month-picker-row input[type=month]{width:205px!important}}
 .pdf-export-page .month-year-controls{display:none!important}
+/* Year date fields: readable dates with native picker on screen only. */
+#year .sheet-head .date-fields{gap:8px}
+#year .sheet-head .date-fields .field{min-width:0;flex:1 1 0}
+#year .sheet-head .date-fields input[type=date]{width:150px!important;max-width:100%!important;min-width:0;box-sizing:border-box}
+#year .sheet-head input[type=date]::-webkit-calendar-picker-indicator{visibility:visible!important}
+@media screen and (min-width:761px){#year .year-front .sheet-head{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important}}
+@media print{
+ #year .year-front .sheet-head{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important}
+ #year .sheet-head input[type=date]::-webkit-calendar-picker-indicator{display:none!important}
+ #year .sheet-head input[type=date]{appearance:none!important;-webkit-appearance:none!important}
+}
+.pdf-export-page.year-front .sheet-head{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important}
+.pdf-export-page.year-front .date-fields input[type=date]{width:150px!important;max-width:100%!important;appearance:none!important;-webkit-appearance:none!important}
+.pdf-export-page.year-front input[type=date]::-webkit-calendar-picker-indicator{display:none!important}
 </style><script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script></head><body>
 <header class="app-header"><div class="header-row"><div class="brand">SMART Planner</div><nav class="tabs"><button class="tab-btn active" data-tab="domain">Day</button><button class="tab-btn" data-tab="week">Week</button><button class="tab-btn" data-tab="month">Month</button><button class="tab-btn" data-tab="year">Year</button></nav><div class="tools"><button class="tool-btn danger" id="clearBtn">Clear sheet</button><button class="tool-btn primary" id="printBtn">Print/Share PDF</button></div></div></header>
 <main>
