@@ -245,6 +245,10 @@ input[type=date]:not(.date-selected)::-webkit-calendar-picker-indicator{visibili
  #domain .domain-back .day-review-part+.day-review-part{margin-top:8px!important}
 }
 .pdf-export-page.domain-back .day-review-part+.day-review-part{margin-top:8px!important}
+/* Daily journal: exact internal rule counts at 28px spacing. */
+.domain-back .day-review-part:nth-child(1){--journal-h:310px}
+.domain-back .day-review-part:nth-child(2){--journal-h:310px}
+.domain-back .day-review-part:nth-child(3){--journal-h:226px}
 </style><script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script></head><body>
 <header class="app-header"><div class="header-row"><div class="brand">SMART Planner</div><nav class="tabs"><button class="tab-btn active" data-tab="domain">Day</button><button class="tab-btn" data-tab="week">Week</button><button class="tab-btn" data-tab="month">Month</button><button class="tab-btn" data-tab="year">Year</button></nav><div class="tools"><button class="tool-btn danger" id="clearBtn">Clear sheet</button><button class="tool-btn primary" id="printBtn">Print/Share PDF</button></div></div></header>
 <main>
