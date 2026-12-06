@@ -103,6 +103,7 @@ input[type=date]:not(.date-selected)::-webkit-calendar-picker-indicator{visibili
  #year .year-front{break-inside:avoid;page-break-inside:avoid}
  #year .year-front .year-domains .lined-result{height:66px!important;min-height:66px!important}
 }
+.domain-priority-label{font-size:10px;font-weight:600;color:var(--muted)}
 </style><script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script></head><body>
 <header class="app-header"><div class="header-row"><div class="brand">SMART Planner</div><nav class="tabs"><button class="tab-btn active" data-tab="day">Day</button><button class="tab-btn" data-tab="domain">Domain</button><button class="tab-btn" data-tab="week">Week</button><button class="tab-btn" data-tab="month">Month</button><button class="tab-btn" data-tab="year">Year</button></nav><div class="tools"><button class="tool-btn danger" id="clearBtn">Clear sheet</button><button class="tool-btn primary" id="printBtn">Print/Share PDF</button></div></div></header>
 <main>
@@ -162,20 +163,7 @@ function buildDomains(){
   const card=document.createElement('div');card.className='domain-card';card.dataset.domain=name;
   const header=document.createElement('div');header.className='domain-card-head';
   const h=document.createElement('h2');h.textContent=name;header.append(h);
-  const controls=document.createElement('span');
-  for(const dir of [-1,1]){
-   const btn=document.createElement('button');btn.type='button';btn.className='domain-move';
-   btn.textContent=dir===-1?'▲':'▼';btn.title='Move '+name+(dir===-1?' up':' down');
-   btn.setAttribute('aria-label',btn.title);
-   btn.addEventListener('click',()=>{
-    const i=domainOrder.indexOf(name),j=i+dir;
-    if(j<0||j>=domainOrder.length)return;
-    [domainOrder[i],domainOrder[j]]=[domainOrder[j],domainOrder[i]];
-    localStorage.setItem(P+'domain-order',JSON.stringify(domainOrder));
-    // Move DOM nodes, preserving edited field values and focus state.
-    [...root.children].sort((a,b)=>domainOrder.indexOf(a.dataset.domain)-domainOrder.indexOf(b.dataset.domain)).forEach(n=>root.append(n));
-   });controls.append(btn);
-  }
+  const controls=document.createElement('span');controls.className='domain-priority-label';controls.textContent='Priority';
   header.append(controls);card.append(header);
   for(let i=1;i<=5;i++){
    const row=document.createElement('div');row.className='domain-action';
@@ -183,7 +171,7 @@ function buildDomains(){
    const input=savedInput('domain-'+name.toLowerCase()+'-'+i);input.setAttribute('aria-label',name+' action '+i);
    const done=checkbox('domain-'+name.toLowerCase()+'-'+i+'-done');done.setAttribute('aria-label',name+' action '+i+' complete');
    const type=document.createElement('select');type.className='domain-type';type.dataset.save='domain-'+name.toLowerCase()+'-'+i+'-type';type.setAttribute('aria-label',name+' row '+i+' Action or Event');
-   for(const [v,label] of [['','—'],['A','A'],['E','E']]){const o=document.createElement('option');o.value=v;o.textContent=label;type.append(o)}
+   for(const [v,label] of [['',''],['A','A'],['E','E']]){const o=document.createElement('option');o.value=v;o.textContent=label;type.append(o)}
    row.append(num,input,done,type);card.append(row);
   }
   root.append(card);
