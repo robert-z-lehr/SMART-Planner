@@ -275,6 +275,23 @@ input[type=date]:not(.date-selected)::-webkit-calendar-picker-indicator{visibili
 }
 .pdf-export-page.week-back .day-review-part+.day-review-part{margin-top:8px!important}
 .pdf-export-page.week-back .day-review-part .lined-reflection{background-image:none!important}
+
+/* Shared approved Day journal geometry for the other three tabs only. */
+:is(.week-back,.month-back,.year-back) .day-review-part:nth-child(1),
+:is(.week-back,.month-back,.year-back) .day-review-part:nth-child(2){--journal-h:310px}
+:is(.week-back,.month-back,.year-back) .day-review-part:nth-child(3){--journal-h:226px}
+:is(.week-back,.month-back,.year-back) .day-review-part .journal-prompt{font-size:.8em}
+:is(.week-back,.month-back,.year-back) .day-review-part .lined-reflection{height:var(--journal-h);min-height:0;line-height:28px!important;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#d7d7d7 27px,#d7d7d7 28px)!important}
+@media print{
+ :is(#week,#month,#year) :is(.week-back,.month-back,.year-back){height:auto!important;max-height:none!important;overflow:visible!important;break-before:page!important;page-break-before:always!important;break-inside:avoid!important;margin:0!important;padding:0!important}
+ :is(#week,#month,#year) :is(.week-back,.month-back,.year-back) .day-review-part+.day-review-part{margin-top:8px!important}
+ :is(#week,#month,#year) :is(.week-back,.month-back,.year-back) .day-review-part{break-inside:avoid}
+ :is(#week,#month,#year) :is(.week-back,.month-back,.year-back) .journal-heading{font-size:12px!important;margin:0 0 6px!important;white-space:nowrap}
+ :is(#week,#month,#year) :is(.week-back,.month-back,.year-back) .lined-reflection{display:none!important;background-image:none!important}
+ :is(#week,#month,#year) :is(.week-back,.month-back,.year-back) .day-review-part .reflection-print{display:block!important;width:100%!important;height:var(--journal-h)!important;max-height:var(--journal-h)!important;min-height:0!important;line-height:28px!important;border:1px solid #ccc!important;border-radius:0!important;padding:0 8px!important;font-size:11px!important;overflow:hidden!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;background-image:none!important;background-color:#fff!important;color:#000!important}
+}
+.pdf-export-page:is(.week-back,.month-back,.year-back) .day-review-part+.day-review-part{margin-top:8px!important}
+.pdf-export-page:is(.week-back,.month-back,.year-back) .day-review-part .lined-reflection{height:var(--journal-h)!important;max-height:var(--journal-h)!important;min-height:0!important;line-height:28px!important;background-image:none!important;overflow:hidden!important}
 </style><script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script></head><body>
 <header class="app-header"><div class="header-row"><div class="brand">SMART Planner</div><nav class="tabs"><button class="tab-btn active" data-tab="domain">Day</button><button class="tab-btn" data-tab="week">Week</button><button class="tab-btn" data-tab="month">Month</button><button class="tab-btn" data-tab="year">Year</button></nav><div class="tools"><button class="tool-btn danger" id="clearBtn">Clear sheet</button><button class="tool-btn primary" id="printBtn">Print/Share PDF</button></div></div></header>
 <main>
