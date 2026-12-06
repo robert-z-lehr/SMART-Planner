@@ -237,6 +237,14 @@ input[type=date]:not(.date-selected)::-webkit-calendar-picker-indicator{visibili
 .pdf-export-page.year-front .sheet-head{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important}
 .pdf-export-page.year-front .date-fields input[type=date]{width:150px!important;max-width:100%!important;appearance:none!important;-webkit-appearance:none!important}
 .pdf-export-page.year-front input[type=date]::-webkit-calendar-picker-indicator{display:none!important}
+/* Day journal: one additional ruled line, retaining the two-page layout. */
+.domain-back .day-review-part:nth-child(2){--journal-h:calc(3.15in + 28px)}
+.domain-back .day-review-part .lined-reflection{line-height:28px!important;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#d7d7d7 27px,#d7d7d7 28px)!important}
+@media print{
+ #domain .domain-back{padding:0!important;max-height:none!important}
+ #domain .domain-back .day-review-part+.day-review-part{margin-top:8px!important}
+}
+.pdf-export-page.domain-back .day-review-part+.day-review-part{margin-top:8px!important}
 </style><script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script></head><body>
 <header class="app-header"><div class="header-row"><div class="brand">SMART Planner</div><nav class="tabs"><button class="tab-btn active" data-tab="domain">Day</button><button class="tab-btn" data-tab="week">Week</button><button class="tab-btn" data-tab="month">Month</button><button class="tab-btn" data-tab="year">Year</button></nav><div class="tools"><button class="tool-btn danger" id="clearBtn">Clear sheet</button><button class="tool-btn primary" id="printBtn">Print/Share PDF</button></div></div></header>
 <main>
