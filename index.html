@@ -50,7 +50,7 @@ input[type=date]:not(.date-selected)::-webkit-datetime-edit{color:transparent!im
 input[type=date]:not(.date-selected)::-webkit-calendar-picker-indicator{visibility:hidden!important}
 }
 
-/* Domain: five compact A/E classified entries per category, separate results page */
+/* Domain: seven entries per category with writable priorities, separate results page */
 .domain-action{grid-template-columns:15px minmax(0,1fr) 20px 39px!important;gap:4px}.domain-type{height:24px;width:100%;font-size:11px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);padding:0}.domain-back{margin-top:18px}.domain-flag{display:none!important}
 @media print{#domain .domain-front{break-after:page;page-break-after:always}#domain .domain-back{break-before:page;page-break-before:always;margin:0!important}#domain .domain-action{grid-template-columns:12px minmax(0,1fr) 16px 27px!important;gap:3px}#domain .domain-type{height:20px;font-size:9px;border:0}#domain .lined-reflection{display:none!important}#domain .reflection-print{display:block!important;width:100%;height:7.4in;white-space:pre-wrap;line-height:28px;background:repeating-linear-gradient(to bottom,#fff 0,#fff 27px,#cfcfcf 27px,#cfcfcf 28px);border:1px solid #ccc}}
 
@@ -117,6 +117,8 @@ input[type=date]:not(.date-selected)::-webkit-calendar-picker-indicator{visibili
 }
 .pdf-export-page:is(.day-back,.domain-back,.week-back,.month-back,.year-back) .day-review-part .lined-reflection{height:288px!important;max-height:288px!important;min-height:0!important;overflow:hidden!important}
 .pdf-export-page .journal-heading{overflow:visible!important}
+.domain-action input.domain-type[type=text]{height:24px;border:1px solid var(--line);border-radius:4px;text-align:center;padding:0 2px}
+@media print{#domain .domain-action input.domain-type[type=text]{height:20px!important;border:1px solid #999!important;border-radius:4px!important;padding:0 1px!important}#domain .domain-action input[type=checkbox]{appearance:auto!important;-webkit-appearance:checkbox!important}#domain .domain-front{break-after:auto!important;page-break-after:auto!important;break-inside:avoid!important}#domain .domain-back{break-before:page!important;page-break-before:always!important;break-inside:avoid!important}}
 </style><script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script></head><body>
 <header class="app-header"><div class="header-row"><div class="brand">SMART Planner</div><nav class="tabs"><button class="tab-btn active" data-tab="day">Day</button><button class="tab-btn" data-tab="domain">Domain</button><button class="tab-btn" data-tab="week">Week</button><button class="tab-btn" data-tab="month">Month</button><button class="tab-btn" data-tab="year">Year</button></nav><div class="tools"><button class="tool-btn danger" id="clearBtn">Clear sheet</button><button class="tool-btn primary" id="printBtn">Print/Share PDF</button></div></div></header>
 <main>
@@ -178,13 +180,12 @@ function buildDomains(){
   const h=document.createElement('h2');h.textContent=name;header.append(h);
   const controls=document.createElement('span');controls.className='domain-priority-label';controls.textContent='Priority';
   header.append(controls);card.append(header);
-  for(let i=1;i<=5;i++){
+  for(let i=1;i<=7;i++){
    const row=document.createElement('div');row.className='domain-action';
    const num=document.createElement('span');num.className='action-number';num.textContent=String(i);
    const input=savedInput('domain-'+name.toLowerCase()+'-'+i);input.setAttribute('aria-label',name+' action '+i);
    const done=checkbox('domain-'+name.toLowerCase()+'-'+i+'-done');done.setAttribute('aria-label',name+' action '+i+' complete');
-   const type=document.createElement('select');type.className='domain-type';type.dataset.save='domain-'+name.toLowerCase()+'-'+i+'-type';type.setAttribute('aria-label',name+' row '+i+' Action or Event');
-   for(const [v,label] of [['',''],['A','A'],['E','E']]){const o=document.createElement('option');o.value=v;o.textContent=label;type.append(o)}
+   const type=document.createElement('input');type.type='text';type.className='domain-type';type.dataset.save='domain-'+name.toLowerCase()+'-'+i+'-type';type.setAttribute('aria-label',name+' row '+i+' Priority');
    row.append(num,input,done,type);card.append(row);
   }
   root.append(card);
