@@ -262,6 +262,19 @@ input[type=date]:not(.date-selected)::-webkit-calendar-picker-indicator{visibili
 .pdf-export-page.week-front .weekly-review .numbered-writing .lined-result{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#cfcfcf 27px,#cfcfcf 28px)!important}
 @media print{#week .week-front .weekly-review .numbered-writing .lined-result{background-image:none!important}}
 .pdf-export-page.week-front .weekly-review .numbered-writing .lined-result{background-image:none!important}
+/* Match the approved daily journal on the weekly back page. */
+.week-back .day-review-part:nth-child(1),.week-back .day-review-part:nth-child(2){--journal-h:310px}
+.week-back .day-review-part:nth-child(3){--journal-h:226px}
+.week-back .day-review-part .lined-reflection{line-height:28px!important;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#d7d7d7 27px,#d7d7d7 28px)!important}
+@media print{
+ #week .week-back{padding:0!important;max-height:none!important}
+ #week .week-back .day-review-part+.day-review-part{margin-top:8px!important}
+ #week .week-back .day-review-part{break-inside:avoid}
+ #week .week-back .journal-heading{white-space:nowrap}
+ #week .week-back .day-review-part .lined-reflection{background-image:none!important}
+}
+.pdf-export-page.week-back .day-review-part+.day-review-part{margin-top:8px!important}
+.pdf-export-page.week-back .day-review-part .lined-reflection{background-image:none!important}
 </style><script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script></head><body>
 <header class="app-header"><div class="header-row"><div class="brand">SMART Planner</div><nav class="tabs"><button class="tab-btn active" data-tab="domain">Day</button><button class="tab-btn" data-tab="week">Week</button><button class="tab-btn" data-tab="month">Month</button><button class="tab-btn" data-tab="year">Year</button></nav><div class="tools"><button class="tool-btn danger" id="clearBtn">Clear sheet</button><button class="tool-btn primary" id="printBtn">Print/Share PDF</button></div></div></header>
 <main>
